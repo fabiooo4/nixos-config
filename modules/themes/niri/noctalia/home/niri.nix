@@ -16,68 +16,68 @@
     enabled = osConfig.theme.active == themeName;
 
     niri-toggle-focus = pkgs.writeShellScriptBin "niri-toggle-focus" ''
-      RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/tmp}"
-      FOCUS_DIR="$RUNTIME_DIR/niri"
-      FOCUS_FILE="$FOCUS_DIR/gaps.kdl"
-      CONFIG_LINK="$HOME/.config/niri/gaps.kdl"
-      NIRI="${pkgs.unstable.niri}/bin/niri"
-      NOCTALIA="noctalia"
+            RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/tmp}"
+            FOCUS_DIR="$RUNTIME_DIR/niri"
+            FOCUS_FILE="$FOCUS_DIR/gaps.kdl"
+            CONFIG_LINK="$HOME/.config/niri/gaps.kdl"
+            NIRI="${pkgs.unstable.niri}/bin/niri"
+            NOCTALIA="noctalia"
 
-      ensure_link() {
-        mkdir -p "$FOCUS_DIR" "$(dirname "$CONFIG_LINK")"
-        if [ ! -L "$CONFIG_LINK" ] || [ "$(readlink "$CONFIG_LINK" 2>/dev/null)" != "$FOCUS_FILE" ]; then
-          rm -f "$CONFIG_LINK"
-          ln -sfn "$FOCUS_FILE" "$CONFIG_LINK"
-        fi
+            ensure_link() {
+              mkdir -p "$FOCUS_DIR" "$(dirname "$CONFIG_LINK")"
+              if [ ! -L "$CONFIG_LINK" ] || [ "$(readlink "$CONFIG_LINK" 2>/dev/null)" != "$FOCUS_FILE" ]; then
+                rm -f "$CONFIG_LINK"
+                ln -sfn "$FOCUS_FILE" "$CONFIG_LINK"
+              fi
+            }
+
+            init_state() {
+              mkdir -p "$FOCUS_DIR"
+              ensure_link
+              if [ -f "$FOCUS_FILE" ] && ${pkgs.gnugrep}/bin/grep -q "gaps 0" "$FOCUS_FILE" 2>/dev/null; then
+                # Was in focus mode in this runtime session: restore Noctalia reserve space
+                "$NOCTALIA" msg bar-reserve-toggle 2>/dev/null || true
+              fi
+              > "$FOCUS_FILE"
+              "$NOCTALIA" msg bar-auto-hide-set off 2>/dev/null || true
+              "$NIRI" msg action load-config-file 2>/dev/null || true
+            }
+
+            case "''${1:-}" in
+              --init|--reset)
+                init_state
+                exit 0
+                ;;
+            esac
+
+            ensure_link
+
+            if ${pkgs.gnugrep}/bin/grep -q "gaps 0" "$FOCUS_FILE" 2>/dev/null; then
+              # Disable focus mode: clear the override file and restore defaults
+              > "$FOCUS_FILE"
+              "$NIRI" msg action load-config-file 2>/dev/null || true
+              "$NOCTALIA" msg bar-auto-hide-set off 2>/dev/null || true
+              "$NOCTALIA" msg bar-reserve-toggle 2>/dev/null || true
+            else
+              # Enable focus mode: write all overrides
+              cat > "$FOCUS_FILE" << 'EOF'
+      layout {
+          gaps 0
+          focus-ring { off; }
+          border { off; }
       }
 
-      init_state() {
-        mkdir -p "$FOCUS_DIR"
-        ensure_link
-        if [ -f "$FOCUS_FILE" ] && ${pkgs.gnugrep}/bin/grep -q "gaps 0" "$FOCUS_FILE" 2>/dev/null; then
-          # Was in focus mode in this runtime session: restore Noctalia reserve space
-          "$NOCTALIA" msg bar-reserve-toggle 2>/dev/null || true
-        fi
-        > "$FOCUS_FILE"
-        "$NOCTALIA" msg bar-auto-hide-set off 2>/dev/null || true
-        "$NIRI" msg action load-config-file 2>/dev/null || true
+      window-rule {
+          geometry-corner-radius 0
+          clip-to-geometry true
       }
 
-      case "''${1:-}" in
-        --init|--reset)
-          init_state
-          exit 0
-          ;;
-      esac
-
-      ensure_link
-
-      if ${pkgs.gnugrep}/bin/grep -q "gaps 0" "$FOCUS_FILE" 2>/dev/null; then
-        # Disable focus mode: clear the override file and restore defaults
-        > "$FOCUS_FILE"
-        "$NIRI" msg action load-config-file 2>/dev/null || true
-        "$NOCTALIA" msg bar-auto-hide-set off 2>/dev/null || true
-        "$NOCTALIA" msg bar-reserve-toggle 2>/dev/null || true
-      else
-        # Enable focus mode: write all overrides
-        cat > "$FOCUS_FILE" << 'EOF'
-layout {
-    gaps 0
-    focus-ring { off; }
-    border { off; }
-}
-
-window-rule {
-    geometry-corner-radius 0
-    clip-to-geometry true
-}
-
-// blur { off; }
-EOF
-        "$NIRI" msg action load-config-file 2>/dev/null || true
-        "$NOCTALIA" msg bar-auto-hide-set smart 2>/dev/null || true
-        "$NOCTALIA" msg bar-reserve-toggle 2>/dev/null || true
-      fi
+      // blur { off; }
+      EOF
+              "$NIRI" msg action load-config-file 2>/dev/null || true
+              "$NOCTALIA" msg bar-auto-hide-set smart 2>/dev/null || true
+              "$NOCTALIA" msg bar-reserve-toggle 2>/dev/null || true
+            fi
     '';
   in
     lib.mkIf enabled {
