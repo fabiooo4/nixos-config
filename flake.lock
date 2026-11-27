@@ -261,6 +261,26 @@
         "type": "github"
       }
     },
+    "metrolist": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795735930,
+        "narHash": "sha256-qwd0AmMcaLeY4jqAf/mr07E8jqjqUATS+SUDXPgX2Js=",
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "rev": "7e9c907d214923b01cf4d08285a0ee0e10abb406",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "type": "github"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -488,6 +508,7 @@
       "inputs": {
         "caelestia-shell": "caelestia-shell",
         "home-manager": "home-manager",
+        "metrolist": "metrolist",
         "niri": "niri",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",

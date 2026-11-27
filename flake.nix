@@ -89,8 +89,13 @@
     xremap-flake.url = "github:xremap/nix-flake";
     xremap-flake.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Music ----
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    metrolist.url = "github:MetrolistGroup/Metrolist";
+    metrolist.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    # Music ----
 
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs-unstable";
