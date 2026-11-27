@@ -243,7 +243,7 @@
 
         search = {
           force = true;
-          default = "google";
+          default = "duckduckgo";
           engines = let
             nixSnowflakeIcon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
           in {
