@@ -47,11 +47,11 @@
       };
 
       # Automatic garbage collection
-      gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 10d";
-      };
+      # gc = {
+      #   automatic = true;
+      #   dates = "weekly";
+      #   options = "--delete-older-than 10d";
+      # };
 
       nixPath = ["nixpkgs=${inputs.nixpkgs}"];
     };
