@@ -26,6 +26,11 @@
       drawingTablet.enable = true;
       rgb.enable = true;
 
+      networking = {
+        bluetooth.enable = true;
+        tailscale.enable = true;
+      };
+
       # TODO: Move to gnome theme
       remaps = lib.mkIf (config.theme.active == "gnome-default") {
         keymap = [
