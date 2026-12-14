@@ -44,6 +44,12 @@
   config = let
     cfg = config.systemSettings.touchpad;
   in {
+    # Fix occasional touchpad freeze
+    services.udev.extraRules = ''
+      ACTION=="add", SUBSYSTEM=="i2c", KERNEL=="i2c-ASUE140A:00", ATTR{power/control}="on"
+      ACTION=="add", SUBSYSTEM=="platform", KERNEL=="AMDI0010:03", ATTR{power/control}="on"
+    '';
+
     services.libinput = lib.mkIf cfg.enable {
       enable = true;
 
