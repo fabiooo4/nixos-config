@@ -16,9 +16,9 @@
 
       # TODO: Add font option
       font = lib.mkForce {
-        name = "Scientifica Mono";
+        name = "DepartureMono Nerd Font";
         size = 15;
-        package = pkgs.custom-pkgs.scientifica;
+        package = pkgs.nerd-fonts.departure-mono;
       };
 
       settings = {
