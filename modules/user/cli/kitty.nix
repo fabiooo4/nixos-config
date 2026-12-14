@@ -16,9 +16,9 @@
 
       # TODO: Add font option
       font = lib.mkForce {
-        name = "DepartureMono Nerd Font";
-        size = 15;
-        package = pkgs.nerd-fonts.departure-mono;
+        name = "CaskaydiaCove Nerd Font";
+        size = 12;
+        package = pkgs.nerd-fonts.caskaydia-cove;
       };
 
       settings = {
