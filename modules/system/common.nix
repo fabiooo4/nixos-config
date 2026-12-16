@@ -137,11 +137,13 @@
     };
 
     # Disable documentations (speeds up build times)
-    documentation.doc.enable = false;
-    documentation.enable = false;
-    documentation.info.enable = false;
-    documentation.man.enable = false;
-    documentation.nixos.enable = false;
+    documentation = {
+      enable = true;
+      doc.enable = false;
+      man.enable = true;
+      info.enable = false;
+      nixos.enable = false;
+    };
 
     # Remove default programs
     services.xserver.excludePackages = [pkgs.xterm];

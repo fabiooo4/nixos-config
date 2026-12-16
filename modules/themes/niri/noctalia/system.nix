@@ -20,10 +20,9 @@
 
         passwordless-sync-users = ["fabibo"];
 
-        cursorTheme.package = cfg.cursor.package;
-
         settings = {
           cursor = {
+              path = cfg.cursor.package;
             theme = cfg.cursor.name;
             size = cfg.cursor.size;
           };
