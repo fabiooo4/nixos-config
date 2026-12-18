@@ -27,7 +27,7 @@
   programs.neovim = {
     enable = true;
     defaultEditor = true;
-    package = pkgs.unstable.neovim-unwrapped;
+    package = pkgs.neovim-unwrapped;
 
     # Stop Home Manager from writing to ~/.config/nvim/init.lua
     sideloadInitLua = true;
@@ -102,7 +102,6 @@
       fd
       unzip
       wget
-      tree-sitter
       gnumake
       jdt-language-server
 

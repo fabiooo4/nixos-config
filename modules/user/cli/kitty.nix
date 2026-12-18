@@ -10,8 +10,7 @@
       enable = true;
       package = pkgs.unstable.kitty;
 
-      # TODO: add colorscheme option, and stylix toggle
-      # Let stylix handle the colorscheme
+      # TODO: add colorscheme option
       # theme = "Gruvbox Dark Hard";
 
       # TODO: Add font option

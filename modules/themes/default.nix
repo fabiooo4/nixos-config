@@ -74,7 +74,7 @@ in {
   options = {
     theme.active = lib.mkOption {
       type = lib.types.enum themeNames;
-      default = "gnome-default";
+      default = "niri-noctalia";
       description =
         "The currently active system theme. "
         + "Available themes: ${concatStringsSep ", " themeNames}";

@@ -5,12 +5,6 @@
   osConfig,
   ...
 }: {
-  options = {
-    userSettings.cli.sioyek = {
-      stylix.enable = lib.mkEnableOption "Sioyek";
-    };
-  };
-
   config = let
     cfg = config.userSettings.cli.sioyek;
   in
@@ -50,13 +44,10 @@
           synctex_highlight_color = "0.05 0.05 0.05";
 
           # Colorscheme
-          custom_background_color =
-            if (!cfg.stylix.enable)
-            then "#1D2021"
-            else lib.mkForce config.lib.stylix.colors.withHashtag.base00;
-          custom_text_color = lib.mkIf (!cfg.stylix.enable) "#ebdbb2";
-          status_bar_color = lib.mkIf (!cfg.stylix.enable) "#32302f";
-          page_separator_color = lib.mkIf (!cfg.stylix.enable) "#3c3836";
+          custom_background_color = "#1D2021";
+          custom_text_color = "#ebdbb2";
+          status_bar_color = "#32302f";
+          page_separator_color = "#3c3836";
 
           # Search
           search_url_s = "https://scholar.google.com/scholar?q=";
