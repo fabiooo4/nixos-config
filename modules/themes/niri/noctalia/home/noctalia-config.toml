@@ -22,7 +22,7 @@ order = [ "widgets" ]
     border = "outline_variant"
     border_width = 0.0
     capsule = false
-    capsule_fill = "surface_variant"
+    capsule_fill = "surface_container"
     capsule_opacity = 1.0
     capsule_padding = 6.0
     capsule_thickness = 0.75999999046325684
@@ -158,7 +158,7 @@ active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
 background_opacity = 0.87999999523162842
-border = "outline"
+border = "outline_variant"
 border_width = 0.0
 concave_edge_corners = true
 cross_axis_padding = 8
@@ -458,7 +458,6 @@ enabled = []
     name = "community"
 
 [shell]
-app_icon_colorize = false
 avatar_path = ""
 button_borders = false
 card_borders = false
@@ -565,8 +564,6 @@ umbriel_overview_type_to_launch_enabled = false
 
     [shell.screenshot]
     annotate = false
-    close_on_copy = true
-    close_on_save = true
     confirm_region = true
     copy_to_clipboard = true
     directory = ""
@@ -698,15 +695,6 @@ ram_pct_activity_threshold = 60.0
 ram_pct_critical_threshold = 90.0
 swap_pct_activity_threshold = 20.0
 swap_pct_critical_threshold = 80.0
-
-[templates.openrgb]
-input_path = "/nix/store/ajx5qbngk73d18cz2qzxcmzc009i5724-openrgbTemplate.sh"
-output_path = "/home/fabibo/.config/OpenRGB/noctaliaTemplate.sh"
-post_hook = "bash /home/fabibo/.config/OpenRGB/noctaliaTemplate.sh"
-
-[templates.sioyek]
-input_path = "/nix/store/24a0zlmqvhcahacx0xs0g29ivdjhw1c0-sioyekTemplate.config"
-output_path = "/home/fabibo/.config/sioyek/colorscheme.config"
 
 [[templates.activeTemplates]]
 enabled = true
